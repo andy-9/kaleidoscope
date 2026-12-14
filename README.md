@@ -22,7 +22,7 @@ No database, environment variables or credentials are required: this is a static
 
 ### Prerequisites
 
-- Node.js 26 (see `.nvmrc`; if you use nvm, run `nvm use`).
+- Node.js 22 (see `.nvmrc`; if you use nvm, run `nvm use`).
 
 ### 1. Install dependencies
 
