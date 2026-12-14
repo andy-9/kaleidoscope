@@ -16,6 +16,77 @@
 
 **Tech Stack:** Express handlebars, JavaScript, jQuery, CSS, HTML
 
+## Run locally
+
+No database, environment variables or credentials are required: this is a static Express/Handlebars site that serves the projects in `projects/` and reads their descriptions from `data.json`.
+
+### Prerequisites
+
+- Node.js 26 (see `.nvmrc`; if you use nvm, run `nvm use`).
+
+### 1. Install dependencies
+
+```bash
+npm install
+```
+
+### 2. Start the app
+
+```bash
+npm start
+```
+
+Open <http://localhost:8080>. Use `PORT=3000 npm start` to choose another port.
+
+- `/` shows the index of all projects.
+- `/<project-directory>/` serves a project directly, for example <http://localhost:8080/connect4/>.
+- `/<project-directory>/description` renders its description page.
+
+### Testing
+
+`npm test` starts the app on a random port and uses Node's built-in test runner to check the index, every project page, every description page and the 404 handler.
+
+### Notes
+
+- Some projects load jQuery and Google Fonts from a CDN, so an internet connection is needed for those assets and styles.
+- The Spotify Search demo calls a third-party proxy at `https://elegant-croissant.glitch.me/spotify`. That proxy is outside this repository and may be offline, in which case the search will not return results; the other projects are unaffected.
+- To add a project, put it in a new folder under `projects/` and add a matching `name`, `directory` and `description` entry to `data.json`.
+
+## Deployment
+
+Pushes to `main` run CI and then deploy to Uberspace with rsync. Pull requests only run CI. To deploy manually, open **Actions → CI → Run workflow** on `main`. The existing `./deploy.sh` still works for a manual deploy from your machine.
+
+### One-time GitHub setup
+
+The workflow needs one repository secret, `UBERSPACE_SSH_KEY`: the private key of an SSH key that can log in to Uberspace.
+
+```bash
+# 1. Create a dedicated key without a passphrase (CI cannot type one).
+ssh-keygen -t ed25519 -C "github-actions-kaleidoscope" -f ~/.ssh/uberspace_kaleidoscope -N ""
+
+# 2. Allow the public key to log in to Uberspace.
+ssh-copy-id -i ~/.ssh/uberspace_kaleidoscope.pub andy@leo.uberspace.de
+
+# 3. Store the private key in this repository.
+gh secret set UBERSPACE_SSH_KEY --repo andy-9/kaleidoscope < ~/.ssh/uberspace_kaleidoscope
+```
+
+The same key can be used for all three apps: add its public key to Uberspace once, then add the private key as `UBERSPACE_SSH_KEY` in each repository.
+
+The workflow defaults to host `leo.uberspace.de`, user `andy`, port `22`, path `/home/andy/code/kaleidoscope` and supervisor service `kaleidoscope`. Override any of them with repository variables (**Settings → Secrets and variables → Actions → Variables**):
+
+| Variable | Default |
+| --- | --- |
+| `UBERSPACE_HOST` | `leo.uberspace.de` |
+| `UBERSPACE_USER` | `andy` |
+| `UBERSPACE_PORT` | `22` |
+| `UBERSPACE_PATH` | `/home/andy/code/kaleidoscope` |
+| `UBERSPACE_SERVICE` | `kaleidoscope` |
+
+### Server credentials
+
+None. Kaleidoscope needs no database, API keys or secrets. The optional `.env` file only overrides settings such as `PORT`; `~/code/kaleidoscope/.env` is excluded from deployment and never overwritten.
+
 ## License
 
 [![License](http://img.shields.io/:license-mit-blue.svg?style=flat-square)](http://badges.mit-license.org)

@@ -1,10 +1,19 @@
+// Load optional .env file (used on the server for credentials).
+try {
+    process.loadEnvFile();
+} catch (error) {
+    if (error.code !== "ENOENT") {
+        throw error;
+    }
+}
+
 // FRAMEWORKS AND VARIABLES
 const express = require("express");
 const app = express();
-const hb = require("express-handlebars");
+const { engine } = require("express-handlebars");
 const projects = require("./data.json");
 
-app.engine("handlebars", hb());
+app.engine("handlebars", engine());
 app.set("view engine", "handlebars");
 
 // SERVE CONTENTS
@@ -53,4 +62,11 @@ app.get("/:project/description", (req, res) => {
     }
 });
 
-app.listen(process.env.PORT || 8080, () => console.log("Server Listening!"));
+// run only when index.js is run by node, not by the test runner:
+if (require.main === module) {
+    app.listen(process.env.PORT || 8080, () =>
+        console.log("Server Listening!")
+    );
+}
+
+module.exports = app;
