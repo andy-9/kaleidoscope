@@ -1,8 +1,8 @@
 [
     {
-        "name": "Spotify Search",
-        "directory": "spotify_search",
-        "description": "Still not having a Spotify account myself, nonetheless I programmed a user interface to search via an API the spotify database. When you search for an artist or album the first 20 search items are displayed with an image of the album and the name of the artist. If you've reached the bottom, you can click 'More' to load the next 20 items. I also added infinite scroll. I used jQuery, clickhandlers, several ajax 'GET'-requests, CSS flexbox and all kinds of animations with pseudo-selectors - fun! I found it quite difficult to figure out the order when to call which function and that they don't interfere with each other. In the end I managed and if you click on the link below you have an unlimited supply of search results - hopefully YOU have a spotify account..."
+        "name": "Audius Search",
+        "directory": "audius_search",
+        "description": "Search Audius for artists or albums. Results include artwork and links to the matching Audius pages; use the More button or infinite-scroll mode to browse additional results."
     },
     {
         "name": "Resizable Panes",

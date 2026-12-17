@@ -2,7 +2,7 @@
 
 <a href="http://kaleidoscope.andreashechler.com/" target="_blank">Kaleidoscope</a> of smaller and medium-sized projects I built in March and April 2020.
 
-- <a href="http://kaleidoscope.andreashechler.com/spotify_search/" target="_blank">Spotify Search</a>
+- <a href="http://kaleidoscope.andreashechler.com/audius_search/" target="_blank">Audius Search</a>
 - <a href="http://kaleidoscope.andreashechler.com/resizable_panes/" target="_blank">Resizable Panes</a>
 - <a href="http://kaleidoscope.andreashechler.com/connect4/" target="_blank">Connect 4</a>
 - <a href="http://kaleidoscope.andreashechler.com/kitty_carousel/" target="_blank">Kitty Carousel</a>
@@ -18,7 +18,7 @@
 
 ## Run locally
 
-No database, environment variables or credentials are required: this is a static Express/Handlebars site that serves the projects in `projects/` and reads their descriptions from `data.json`.
+No database or server credentials are required: this is a static Express/Handlebars site that serves the projects in `projects/` and reads their descriptions from `data.json`. Audius Search uses its browser-safe read-only API key, configured in that project's `script.js`.
 
 ### Prerequisites
 
@@ -49,7 +49,7 @@ Open <http://localhost:8080>. Use `PORT=3000 npm start` to choose another port.
 ### Notes
 
 - Some projects load jQuery and Google Fonts from a CDN, so an internet connection is needed for those assets and styles.
-- The Spotify Search demo calls a third-party proxy at `https://elegant-croissant.glitch.me/spotify`. That proxy is outside this repository and may be offline, in which case the search will not return results; the other projects are unaffected.
+- Audius Search calls Audius's full-search API directly. Its read-only API key is safe for browser use; do not put an Audius Bearer Token in the client-side script.
 - To add a project, put it in a new folder under `projects/` and add a matching `name`, `directory` and `description` entry to `data.json`.
 
 ## Deployment

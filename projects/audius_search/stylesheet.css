@@ -7,7 +7,8 @@
 }
 
 body {
-    background: rgb(30, 215, 96, 0.7);
+    background: linear-gradient(135deg, #26113d, #54228a);
+    min-height: 100vh;
     margin: 2em 2em 0 2em;
 }
 
@@ -21,6 +22,7 @@ h1 {
 h3 {
     font-family: "Baloo 2", cursive;
     font-size: 2em;
+    color: white;
     text-align: center;
     padding-top: 1em;
 }
@@ -41,6 +43,7 @@ input {
     padding-left: 4px;
     border: 0.5px solid black;
     border-radius: 5px;
+    padding-right: 8px;
 }
 
 select {
@@ -96,23 +99,36 @@ select {
 .cover {
     width: 12em;
     height: 12em;
+    object-fit: cover;
+    border-radius: 8px;
 }
 
 .cover:hover {
     transform: scale(1.05);
 }
 
-.album {
+.result-title,
+.result-subtitle {
     max-width: 12em;
-    margin-bottom: 3em;
     font-family: "Baloo 2", cursive;
     color: white;
     text-align: center;
 }
 
-.album:hover {
-    color: blue;
-    text-decoration: underline blue;
+.result-title {
+    margin-top: 0.4em;
+    font-weight: bold;
+}
+
+.result-subtitle {
+    margin-bottom: 2em;
+    opacity: 0.8;
+    font-size: 0.9em;
+}
+
+.resultList a:hover .result-title {
+    color: #ff6ad5;
+    text-decoration: underline;
 }
 
 #more-btn {

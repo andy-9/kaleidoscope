@@ -1,24 +1,24 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>Spotify search</title>
+        <title>Audius search</title>
         <link rel="stylesheet" href="stylesheet.css" type="text/css" />
         <meta name="viewport" content="width=device-width" />
         <link  rel="stylesheet" href="https://fonts.googleapis.com/css?family=Baloo+2&display=swap">
     </head>
 
     <body>
-        <h1>Spotify search</h1>
+        <h1>Audius search</h1>
         <div class="searchbar">
-            <input type="text" name="user-input" />
+            <input type="search" name="user-input" placeholder="Artist or album" aria-label="Artist or album" />
             <select>
-                <option id="artist">artist</option>
-                <option id="album">album</option>
+                <option id="artist" value="artist">Artist</option>
+                <option id="album" value="album">Album</option>
             </select>
-            <button id="submit-btn">Submit</button>
+            <button id="submit-btn">Search</button>
         </div>
 
-        <h3 id="results-for"></h3>
+        <h3 id="results-for" aria-live="polite"></h3>
         <div id="results-container"></div>
         
         <button id="more-btn">More</button>
