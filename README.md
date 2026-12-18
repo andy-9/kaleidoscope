@@ -2,7 +2,7 @@
 
 <a href="http://kaleidoscope.andreashechler.com/" target="_blank">Kaleidoscope</a> of smaller and medium-sized projects I built in March and April 2020.
 
-- <a href="http://kaleidoscope.andreashechler.com/audius_search/" target="_blank">Audius Search</a>
+- <a href="http://kaleidoscope.andreashechler.com/audius_search/?scroll=infinitely" target="_blank">Audius Search</a>
 - <a href="http://kaleidoscope.andreashechler.com/resizable_panes/" target="_blank">Resizable Panes</a>
 - <a href="http://kaleidoscope.andreashechler.com/connect4/" target="_blank">Connect 4</a>
 - <a href="http://kaleidoscope.andreashechler.com/kitty_carousel/" target="_blank">Kitty Carousel</a>
@@ -75,13 +75,13 @@ The same key can be used for all three apps: add its public key to Uberspace onc
 
 The workflow defaults to host `leo.uberspace.de`, user `andy`, port `22`, path `/home/andy/code/kaleidoscope` and supervisor service `kaleidoscope`. Override any of them with repository variables (**Settings → Secrets and variables → Actions → Variables**):
 
-| Variable | Default |
-| --- | --- |
-| `UBERSPACE_HOST` | `leo.uberspace.de` |
-| `UBERSPACE_USER` | `andy` |
-| `UBERSPACE_PORT` | `22` |
-| `UBERSPACE_PATH` | `/home/andy/code/kaleidoscope` |
-| `UBERSPACE_SERVICE` | `kaleidoscope` |
+| Variable            | Default                        |
+| ------------------- | ------------------------------ |
+| `UBERSPACE_HOST`    | `leo.uberspace.de`             |
+| `UBERSPACE_USER`    | `andy`                         |
+| `UBERSPACE_PORT`    | `22`                           |
+| `UBERSPACE_PATH`    | `/home/andy/code/kaleidoscope` |
+| `UBERSPACE_SERVICE` | `kaleidoscope`                 |
 
 ### Server credentials
 
